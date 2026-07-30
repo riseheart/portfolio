@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirecting…</title>
+<meta name="robots" content="noindex">
+<!--
+  Trang gốc "/" — thay cho `proxy.ts` cũ (middleware không chạy được trên
+  static export). Chuyển hướng sang locale phù hợp.
+
+  Dùng đường dẫn TƯƠNG ĐỐI ("./en/") để tự đúng cả khi site nằm dưới basePath
+  của GitHub Pages (vd /portfolio/). Đường dẫn tuyệt đối sẽ hỏng ở đó.
+
+  File này nằm trong public/ nên được copy nguyên vào out/index.html — Next
+  không sinh route "/" vì mọi trang đều nằm dưới [lang].
+-->
+<link rel="canonical" href="./en/">
+<noscript><meta http-equiv="refresh" content="0; url=./en/"></noscript>
+<style>
+  body { margin:0; min-height:100vh; display:grid; place-items:center;
+         background:#0a0a0a; color:#a1a1aa;
+         font:14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  @media (prefers-color-scheme: light) { body { background:#fff; color:#52525b; } }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<p>Redirecting… <a href="./en/">Continue</a></p>
+<script>
+(function () {
+  var supported = ['vi', 'en'];
+  var fallback = 'en';
+  var lang = fallback;
+  try {
+    var langs = navigator.languages && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || ''];
+    for (var i = 0; i < langs.length; i++) {
+      var tag = String(langs[i] || '').toLowerCase().split('-')[0];
+      if (supported.indexOf(tag) !== -1) { lang = tag; break; }
+    }
+  } catch (e) { /* giữ fallback */ }
+  // replace() để nút Back không kẹt vòng lặp quay lại trang này.
+  location.replace('./' + lang + '/');
+})();
+</script>
+</body>
+</html>

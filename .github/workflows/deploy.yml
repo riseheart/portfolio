@@ -1,0 +1,68 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Chỉ cho phép 1 deploy chạy tại một thời điểm; huỷ run cũ đang chờ.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Chạy TRƯỚC build: `base_url` của nó là nguồn cho cả basePath lẫn
+      # SITE_URL, và tự đúng cả khi repo đã gắn custom domain.
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Tách basePath từ URL Pages
+        id: paths
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          # base_url dạng https://<owner>.github.io/<repo> hoặc https://<domain>
+          # basePath = phần path sau host; rỗng nếu site nằm ở gốc domain.
+          BASE_PATH=$(printf '%s' "$BASE_URL" | sed -E 's#^https?://[^/]+##; s#/$##')
+          echo "base_path=$BASE_PATH" >> "$GITHUB_OUTPUT"
+          echo "basePath = '${BASE_PATH}' · siteUrl = '${BASE_URL}'"
+
+      - name: Build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.paths.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
