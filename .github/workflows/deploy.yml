@@ -38,6 +38,10 @@ jobs:
       - name: Configure Pages
         id: pages
         uses: actions/configure-pages@v5
+        with:
+          # Tự bật GitHub Pages (source = GitHub Actions) nếu repo chưa bật,
+          # khỏi phải vào Settings bấm tay. Cần quyền `pages: write` ở trên.
+          enablement: true
 
       - name: Tách basePath từ URL Pages
         id: paths
