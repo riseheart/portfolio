@@ -27,7 +27,11 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      # `npm install` chứ không phải `npm ci`: lock file sinh trên Windows thiếu
+      # nhánh phụ thuộc của các gói WASM/optional dành cho Linux (@emnapi/* của
+      # Tailwind 4), nên `npm ci` fail vì coi lock là "out of sync". Không ép
+      # được npm ghi các nhánh đó từ máy Windows, kể cả với --os=linux.
+      - run: npm install --no-audit --no-fund
 
       # Chạy TRƯỚC build: `base_url` của nó là nguồn cho cả basePath lẫn
       # SITE_URL, và tự đúng cả khi repo đã gắn custom domain.
