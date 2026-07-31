@@ -22,7 +22,10 @@ export function absoluteUrl(path: string): string {
  * Giúp Google hiểu `/vi/...` và `/en/...` là hai bản của cùng nội dung, tránh
  * bị coi là trùng lặp.
  *
- * @param route đường dẫn sau locale, vd `/legal/numo/privacy` hoặc `` (trang chủ)
+ * Chỉ dùng cho trang có đủ hai bản — trang legal chỉ có tiếng Anh nên đứng
+ * ngoài `[lang]` và không gọi hàm này.
+ *
+ * @param route đường dẫn sau locale, vd `/projects` hoặc `` (trang chủ)
  */
 export function languageAlternates(route: string): Record<string, string> {
   return Object.fromEntries(

@@ -7,7 +7,7 @@ interface FooterProps {
 
 /**
  * Không có link Privacy/Terms ở đây: tài liệu pháp lý thuộc về từng app
- * (`/[lang]/legal/[app]/...`), không phải về trang portfolio này — bản thân
+ * (`/legal/[app]/...`), không phải về trang portfolio này — bản thân
  * site tĩnh không thu thập dữ liệu gì của người xem.
  */
 export function Footer({ dict }: FooterProps) {

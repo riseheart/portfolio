@@ -6,13 +6,14 @@ import { BASE_PATH, DEFAULT_LOCALE, LOCALES } from './i18n';
  * Static export không có server để redirect, nên việc "URL mang mã ngôn ngữ lạ
  * → đưa về ngôn ngữ mặc định" phải làm ở client. GitHub Pages trả `404.html`
  * cho mọi đường dẫn không tồn tại, nên file này là nơi duy nhất bắt được
- * `/jp/legal/2048/privacy/`.
+ * `/jp/projects/`.
  *
  * Quy tắc:
  * - `/jp/...` (mã ngôn ngữ không hỗ trợ) → thay bằng `/en/...`, giữ nguyên phần
  *   còn lại để người dùng tới đúng trang họ muốn xem.
  * - `/contact` (không phải mã ngôn ngữ) → `/en/contact`.
  * - `/en/khong-ton-tai` → không đụng vào: đây là 404 thật, redirect nữa thì lặp.
+ * - `/legal/...` → không đụng vào: nhánh này cố tình đứng ngoài `[lang]`.
  *
  * `BASE_PATH` được nhúng lúc build vì trang 404 phục vụ cho đường dẫn bất kỳ,
  * không thể tự suy ra mình đang nằm dưới prefix nào.
@@ -31,6 +32,10 @@ export const localeRedirectScript = `
 
     // Locale hợp lệ nghĩa là trang thật sự không tồn tại — để 404 hiển thị.
     if (supported.indexOf(first) !== -1) return;
+
+    // Tài liệu pháp lý không có bản dịch: chèn locale vào chỉ tạo ra một URL
+    // khác cũng 404, sau khi đã đổi thanh địa chỉ của người dùng.
+    if (first === 'legal') return;
 
     // Asset thiếu (/favicon.ico, /robots.txt) — chuyển hướng chỉ tổ vô nghĩa.
     if (first.indexOf('.') !== -1) return;

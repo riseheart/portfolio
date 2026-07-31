@@ -1,4 +1,3 @@
-import { type Locale } from '@/lib/i18n';
 import { APP_FEATURES, type AppFeature, type LegalApp, PUBLISHER } from './apps';
 
 export interface LegalSection {
@@ -24,7 +23,7 @@ interface LegalModule {
   dataRows: readonly (readonly string[])[];
 }
 
-/** Một tài liệu trong dictionary: `legal.privacy` hoặc `legal.terms`. */
+/** Một tài liệu trong `content.json`: `privacy` hoặc `terms`. */
 export interface LegalSource {
   title: string;
   sections: readonly LegalSection[];
@@ -36,8 +35,7 @@ export type LegalKind = 'privacy' | 'terms';
 
 /**
  * Section neo cho từng module — quyết định phần thêm nằm ở đâu trong tài liệu.
- * Tách khỏi JSON vì đây là cấu trúc, không phải văn bản: để trong dictionary
- * thì hai ngôn ngữ có thể khai lệch nhau mà TypeScript không bắt được.
+ * Tách khỏi JSON vì đây là cấu trúc, không phải văn bản.
  */
 const APPEND_AFTER: Record<LegalKind, Record<AppFeature, string>> = {
   privacy: { ads: 'share', iap: 'share' },
@@ -68,11 +66,15 @@ function fillSection(section: LegalSection, vars: Record<string, string>): Legal
   };
 }
 
-/** `2026-07-30` → `30/07/2026` (vi) hoặc `30 July 2026` (en). */
-export function formatLegalDate(iso: string, lang: Locale): string {
-  return new Intl.DateTimeFormat(lang === 'vi' ? 'vi-VN' : 'en-GB', {
+/**
+ * `2026-07-30` → `30 July 2026`. Cố định `en-GB` (không dùng locale máy chủ
+ * build) và tháng viết chữ: `07/03` đọc là tháng Ba hay tháng Bảy tuỳ người, mơ
+ * hồ trong tài liệu pháp lý thì không chấp nhận được.
+ */
+export function formatLegalDate(iso: string): string {
+  return new Intl.DateTimeFormat('en-GB', {
     day: '2-digit',
-    month: lang === 'vi' ? '2-digit' : 'long',
+    month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${iso}T00:00:00Z`));
@@ -82,14 +84,13 @@ interface BuildInput {
   kind: LegalKind;
   source: LegalSource;
   app: LegalApp;
-  lang: Locale;
 }
 
 /**
  * Ghép tài liệu cuối cùng cho một app: lấy nội dung gốc, áp các module theo cờ
  * tính năng của app, rồi điền thông tin của app và nhà phát hành.
  */
-export function buildLegalDocument({ kind, source, app, lang }: BuildInput): {
+export function buildLegalDocument({ kind, source, app }: BuildInput): {
   sections: LegalSection[];
   dataTable?: LegalDataTable;
 } {
@@ -97,8 +98,8 @@ export function buildLegalDocument({ kind, source, app, lang }: BuildInput): {
     app: app.name,
     publisher: PUBLISHER.name,
     email: PUBLISHER.email,
-    address: PUBLISHER.address[lang],
-    jurisdiction: PUBLISHER.jurisdiction[lang],
+    address: PUBLISHER.address,
+    jurisdiction: PUBLISHER.jurisdiction,
     retention: String(app.analyticsRetentionMonths),
   };
 

@@ -1,9 +1,8 @@
 import Link from 'next/link';
-import { type Locale } from '@/lib/i18n';
+import { DEFAULT_LOCALE } from '@/lib/i18n';
 import { type LegalDataTable, type LegalSection } from '@/lib/legal/document';
 
 interface LegalDocumentProps {
-  lang: Locale;
   title: string;
   appName: string;
   updatedAt: string;
@@ -18,12 +17,11 @@ interface LegalDocumentProps {
 /**
  * Layout dùng chung cho Privacy Policy và Terms of Service.
  *
- * Nội dung nằm hoàn toàn trong dictionary (`legal.*`) để hai ngôn ngữ không
- * lệch nhau — sửa văn bản thì sửa JSON, không đụng component. Sections đã được
- * `buildLegalDocument` ghép sẵn theo tính năng của app.
+ * Nội dung nằm hoàn toàn trong `lib/legal/content.json` — sửa văn bản thì sửa
+ * JSON, không đụng component. Sections đã được `buildLegalDocument` ghép sẵn
+ * theo tính năng của app.
  */
 export function LegalDocument({
-  lang,
   title,
   appName,
   updatedAt,
@@ -109,8 +107,10 @@ export function LegalDocument({
         </section>
       ))}
 
+      {/* Tài liệu không dịch, nhưng portfolio thì có — đưa về bản tiếng Anh
+          cho khớp thứ tiếng người đọc vừa đọc. */}
       <Link
-        href={`/${lang}`}
+        href={`/${DEFAULT_LOCALE}`}
         className="inline-block mt-4 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
       >
         {backHome}

@@ -1,5 +1,3 @@
-import { type Locale } from '@/lib/i18n';
-
 /**
  * Tính năng làm thay đổi nghĩa vụ pháp lý của app. Bật cờ nào thì tài liệu tự
  * chèn thêm phần tương ứng — xem `lib/legal/document.ts`.
@@ -12,7 +10,7 @@ export const APP_FEATURES = ['ads', 'iap'] as const;
 export type AppFeature = (typeof APP_FEATURES)[number];
 
 export interface LegalApp {
-  /** Đoạn URL: `/vi/legal/<slug>/privacy/`. Chỉ dùng chữ thường, số và dấu `-`. */
+  /** Đoạn URL: `/legal/<slug>/privacy/`. Chỉ dùng chữ thường, số và dấu `-`. */
   slug: string;
   /** Tên hiển thị trong tài liệu, thay cho token `{app}`. */
   name: string;
@@ -30,9 +28,9 @@ export const PUBLISHER = {
   name: 'Lancelot',
   email: 'lancelotsupportmail@gmail.com',
   /** Nhà phát triển cá nhân khai ở mức quốc gia, không phải địa chỉ cư trú. */
-  address: { vi: 'Việt Nam', en: 'Vietnam' } satisfies Record<Locale, string>,
+  address: 'Vietnam',
   /** Luật áp dụng trong Điều khoản dịch vụ. */
-  jurisdiction: { vi: 'Việt Nam', en: 'Vietnam' } satisfies Record<Locale, string>,
+  jurisdiction: 'Vietnam',
 } as const;
 
 /**
@@ -57,7 +55,7 @@ export function getLegalApp(slug: string): LegalApp | undefined {
   return LEGAL_APPS.find((app) => app.slug === slug);
 }
 
-/** Params cho `generateStaticParams` của route `/[lang]/legal/[app]/...`. */
+/** Params cho `generateStaticParams` của route `/legal/[app]/...`. */
 export function legalAppParams(): { app: string }[] {
   return LEGAL_APPS.map((app) => ({ app: app.slug }));
 }

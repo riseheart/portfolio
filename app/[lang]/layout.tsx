@@ -1,23 +1,11 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import '../globals.css';
+import { fontVariables } from '@/lib/fonts';
 import { LOCALES } from '@/lib/i18n';
 import { absoluteUrl, languageAlternates, SITE_URL } from '@/lib/site';
 import { themeInitScript } from '@/lib/theme-script';
 import { getDictionary, hasLocale } from './dictionaries';
-
-const geistSans = Geist({
-  variable: '--font-sans',
-  subsets: ['latin', 'latin-ext'],
-  display: 'swap',
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin', 'latin-ext'],
-  display: 'swap',
-});
 
 /** Locale lạ → 404 (và `global-not-found` lo chuyển hướng), không cố render. */
 export const dynamicParams = false;
@@ -75,7 +63,7 @@ export default async function RootLayout({
   return (
     <html
       lang={lang}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${fontVariables} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

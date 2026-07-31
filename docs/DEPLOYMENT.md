@@ -23,14 +23,15 @@ Flutter. Vercel vẫn deploy được bình thường từ cùng source.
 | `proxy.ts` redirect `/` → `/vi` | `public/index.html` redirect bằng JS | Proxy/middleware cần server, static export không hỗ trợ |
 | Theme lưu cookie, render server-side | Theme lưu `localStorage`, đặt class bằng script trong `<head>` | `cookies()` không dùng được khi export |
 | Routes `ƒ (Dynamic)` do `cookies()` | Toàn bộ `● (SSG)` — 9 trang tĩnh | Hệ quả của hai thay đổi trên |
-| Legal pages "Coming soon" | Nội dung đầy đủ VI/EN | Cần cho store review |
+| Legal pages "Coming soon" | Nội dung đầy đủ (chỉ tiếng Anh) | Cần cho store review |
 
 **File mới**: `lib/theme-script.ts`, `lib/site.ts`,
 `components/legal/legal-document.tsx`, `app/sitemap.ts`, `app/robots.ts`,
 `public/index.html`, `public/.nojekyll`, `.github/workflows/deploy.yml`.
 
 **Đã thêm luôn** (giải quyết H1, H3 bên dưới): `sitemap.xml` + `robots.txt` sinh
-lúc build, metadata riêng cho từng trang legal, `hreflang` ghép bản vi/en, và đã
+lúc build, metadata riêng cho từng trang legal, `hreflang` ghép bản vi/en của
+trang chủ, và đã
 xoá 5 SVG mặc định không dùng trong `public/`.
 
 ### Deploy
@@ -259,7 +260,7 @@ git push -u origin main
 [ ] Click project card → mở store URL ở tab mới (target="_blank")
 [ ] Click social icon → URL thật mở ra
 [ ] Click "Xem CV" → mở /cv.pdf
-[ ] /vi/legal/numo/privacy/ + /terms/ → hiện đầy đủ, không còn token {app} nào
+[ ] /legal/numo/privacy/ + /terms/ → hiện đầy đủ, không còn token {app} nào
 [ ] Mobile (DevTools 375px) → responsive OK, không overflow horizontal
 [ ] Lighthouse mobile → Performance ≥ 85, Accessibility ≥ 95
 ```

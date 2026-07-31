@@ -11,10 +11,10 @@ export function generateStaticParams() {
 
 export function generateMetadata({
   params,
-}: PageProps<'/[lang]/legal/[app]/privacy'>): Promise<Metadata> {
-  return legalMetadata('privacy', params);
+}: PageProps<'/legal/[app]/terms'>): Promise<Metadata> {
+  return legalMetadata('terms', params);
 }
 
-export default function PrivacyPage({ params }: PageProps<'/[lang]/legal/[app]/privacy'>) {
-  return <LegalPage kind="privacy" params={params} />;
+export default function TermsPage({ params }: PageProps<'/legal/[app]/terms'>) {
+  return <LegalPage kind="terms" params={params} />;
 }

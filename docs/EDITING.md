@@ -188,25 +188,29 @@ phát sinh nghĩa vụ công bố chính sách.
 
 ## 7. Legal pages (Privacy / Terms)
 
-Mỗi app một bộ tài liệu riêng, ở `/{lang}/legal/{slug}/privacy/` và
-`/{lang}/legal/{slug}/terms/`. Đây là URL bạn dán vào Google Play Console và
+Mỗi app một bộ tài liệu riêng, ở `/legal/{slug}/privacy/` và
+`/legal/{slug}/terms/`. Đây là URL bạn dán vào Google Play Console và
 App Store Connect.
+
+**Chỉ có tiếng Anh, không nằm dưới `/{lang}/`**: store chỉ nhận đúng một URL
+cho mỗi chính sách, và một bản dịch là một tài liệu pháp lý thứ hai phải giữ
+khớp từng câu với bản gốc. Phần còn lại của site vẫn song ngữ như cũ.
 
 **Ba nơi cần biết**:
 
 | File | Chứa gì |
 |---|---|
 | `lib/legal/apps.ts` | Danh sách app + thông tin nhà phát hành |
-| `app/[lang]/dictionaries/{vi,en}.json` → `legal` | Toàn bộ văn bản |
+| `lib/legal/content.json` | Toàn bộ văn bản |
 | `lib/legal/document.ts` | Logic ghép, không cần đụng khi thêm app |
 
 ### Thêm một app mới
 
-Chỉ sửa `lib/legal/apps.ts` — route, sitemap và hai bản ngôn ngữ tự có:
+Chỉ sửa `lib/legal/apps.ts` — route và sitemap tự có:
 
 ```ts
 {
-  slug: 'sudoku',                 // → /vi/legal/sudoku/privacy/
+  slug: 'sudoku',                 // → /legal/sudoku/privacy/
   name: 'Sudoku',                 // thay cho token {app}
   updatedAt: '2026-08-15',        // ISO, đổi mỗi lần sửa nội dung
   version: '1',                   // tăng khi thay đổi trọng yếu
@@ -218,8 +222,8 @@ Chỉ sửa `lib/legal/apps.ts` — route, sitemap và hai bản ngôn ngữ t�
 ### Bật tính năng khi app thay đổi
 
 `features` quyết định tài liệu có thêm phần nào. Nội dung cho `ads` và `iap` đã
-viết sẵn trong `legal.privacy.modules` / `legal.terms.modules`, chỉ nằm im cho
-tới khi bạn bật cờ:
+viết sẵn trong `privacy.modules` / `terms.modules` của `content.json`, chỉ nằm
+im cho tới khi bạn bật cờ:
 
 | Cờ | Privacy | Terms |
 |---|---|---|
@@ -232,8 +236,8 @@ tới khi bạn bật cờ:
 
 Chưa có sẵn module cho **đăng nhập/tài khoản** (kèm nghĩa vụ nút xoá tài khoản
 in-app) và **FCM push** (push token). Cần thì thêm cờ mới vào `APP_FEATURES`,
-viết `modules.<cờ>` trong cả hai JSON, và khai section neo trong `APPEND_AFTER`
-của `lib/legal/document.ts`.
+viết `modules.<cờ>` trong `content.json`, và khai section neo trong
+`APPEND_AFTER` của `lib/legal/document.ts`.
 
 ### Sửa văn bản
 
@@ -253,9 +257,6 @@ Token được thay lúc build từ `lib/legal/apps.ts`, viết token thay vì v
 `{retention}`
 
 Token lạ làm build fail ngay, không lọt ra trang đã publish.
-
-**Ràng buộc**: `vi.json` và `en.json` phải cùng số section và cùng bộ key —
-`Dictionary` type suy ra từ cả hai, lệch là TypeScript báo lỗi lúc build.
 
 Sửa nội dung trọng yếu thì cập nhật `updatedAt`, tăng `version`, và bump
 `ConsentService.policyVersion` bên app Flutter để user được hỏi lại consent.
@@ -383,17 +384,19 @@ npm run start      # Chạy production build local
 ```
 app/
 ├── [lang]/                          ← Routing theo ngôn ngữ /vi /en
-│   ├── layout.tsx                   ← Root layout (font, html lang, theme)
+│   ├── layout.tsx                   ← Root layout #1 (font, html lang, theme)
 │   ├── page.tsx                     ← Trang chủ (Hero, About, Skills, Projects)
 │   ├── dictionaries.ts              ← Loader cho dict files
-│   ├── dictionaries/
-│   │   ├── vi.json                  ← *** Sửa nội dung tại đây ***
-│   │   └── en.json                  ← *** Sửa nội dung tại đây ***
-│   └── legal/[app]/                 ← Một bộ tài liệu cho mỗi app trong LEGAL_APPS
+│   └── dictionaries/
+│       ├── vi.json                  ← *** Sửa nội dung tại đây ***
+│       └── en.json                  ← *** Sửa nội dung tại đây ***
+├── legal/                           ← Chỉ tiếng Anh, đứng ngoài [lang]
+│   ├── layout.tsx                   ← Root layout #2 (html lang="en")
+│   └── [app]/                       ← Một bộ tài liệu cho mỗi app trong LEGAL_APPS
 │       ├── privacy/page.tsx         ← Render trang Privacy
 │       └── terms/page.tsx           ← Render trang Terms
 ├── globals.css                      ← Theme tokens (màu, font, ...)
-└── (KHÔNG có layout.tsx ở root)     ← Root layout nằm trong [lang]/
+└── (KHÔNG có layout.tsx ở root)     ← Hai nhánh trên tự dựng <html> của mình
 
 components/landing/                   ← UI components (đa số là Server Components)
 ├── header.tsx, footer.tsx           ← Top bar + Footer
@@ -405,9 +408,12 @@ components/landing/                   ← UI components (đa số là Server Com
 
 lib/
 ├── i18n.ts                          ← LOCALES, LOCALE_META (flag, code)
+├── fonts.ts                         ← Font dùng chung cho cả hai root layout
 ├── icons.tsx                        ← SOCIAL_ICONS map (cho footer social)
 └── legal/
     ├── apps.ts                      ← *** Khai app mới ở đây ***
+    ├── content.json                 ← *** Sửa văn bản pháp lý ở đây (EN) ***
+    ├── content.ts                   ← Type cho content.json
     ├── document.ts                  ← Ghép section theo features, thay token
     └── page.tsx                     ← Phần dựng trang dùng chung Privacy/Terms
 

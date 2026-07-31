@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
   },
 
-  // `/vi/legal/numo/privacy` → `out/vi/legal/numo/privacy/index.html`. Không có nó thì
+  // `/legal/numo/privacy` → `out/legal/numo/privacy/index.html`. Không có nó thì
   // GitHub Pages phải đoán đuôi `.html`, link nội bộ dễ 404.
   trailingSlash: true,
 

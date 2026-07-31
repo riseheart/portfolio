@@ -1,0 +1,400 @@
+{
+  "backHome": "← Back home",
+  "labels": {
+    "updated": "Last updated",
+    "version": "Version"
+  },
+  "nav": {
+    "toggleTheme": "Toggle theme",
+    "themeDark": "Dark",
+    "themeLight": "Light"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "dataTable": {
+      "head": [
+        "Data type",
+        "Specifically",
+        "Purpose"
+      ],
+      "rows": [
+        [
+          "Usage data",
+          "Screens viewed, in-app interactions, app open times",
+          "Understand which features are used, improve the app"
+        ],
+        [
+          "Device identifier",
+          "Firebase app instance ID (random, not linked to your identity)",
+          "Distinguish sessions for statistics"
+        ],
+        [
+          "Device information",
+          "Device model, OS version, language, country (country level)",
+          "Prioritise common devices, diagnose issues"
+        ],
+        [
+          "Crash reports",
+          "Error message, stack trace, device state at time of crash",
+          "Find and fix crashes"
+        ]
+      ]
+    },
+    "sections": [
+      {
+        "id": "who",
+        "heading": "Who we are",
+        "paragraphs": [
+          "{publisher} (“we”, “us”) is the data controller for personal data processed through the {app} mobile application.",
+          "For any question about this policy, write to the email below. We respond within 30 days."
+        ],
+        "list": [
+          "Address: {address}",
+          "Contact email: {email}"
+        ],
+        "note": ""
+      },
+      {
+        "id": "collect",
+        "heading": "What we collect",
+        "paragraphs": [
+          "We do not require an account and do not collect your name, email, phone number, contacts, location, photos or microphone input.",
+          "Your settings (light/dark theme, language, privacy choice) are stored on your device and never transmitted."
+        ],
+        "list": [],
+        "note": ""
+      },
+      {
+        "id": "basis",
+        "heading": "Legal basis and consent",
+        "paragraphs": [
+          "On first launch, if you are in the European Economic Area (EEA), the United Kingdom or Switzerland, we ask for your consent before collecting usage data and crash reports. The legal basis is your consent (GDPR Art. 6(1)(a)).",
+          "You may decline. Declining does not reduce any app functionality.",
+          "Elsewhere, collection relies on our legitimate interest in operating and improving the product (GDPR Art. 6(1)(f) or the local equivalent)."
+        ],
+        "list": [],
+        "note": "Withdraw consent at any time: open the app → Settings → Privacy Policy & Terms → turn off Share usage data. Withdrawal takes effect immediately and does not affect the lawfulness of prior processing."
+      },
+      {
+        "id": "share",
+        "heading": "Who we share with",
+        "paragraphs": [
+          "We do not sell your data and do not share it with third parties for advertising.",
+          "We use Google LLC services to operate the app. Google processes this data as our data processor."
+        ],
+        "list": [
+          "Firebase Analytics — usage statistics",
+          "Firebase Crashlytics — crash reporting",
+          "Firebase Remote Config — remote configuration"
+        ],
+        "note": ""
+      },
+      {
+        "id": "transfer",
+        "heading": "International transfers",
+        "paragraphs": [
+          "Google’s servers are located in the United States and other countries. Your data may be transferred and stored outside your region.",
+          "For EEA/UK/Switzerland users, transfers rely on the European Commission’s Standard Contractual Clauses (SCCs) entered into by Google, and the EU–U.S. Data Privacy Framework."
+        ],
+        "list": [],
+        "note": ""
+      },
+      {
+        "id": "retention",
+        "heading": "Retention",
+        "paragraphs": [],
+        "list": [
+          "Usage data (Analytics): up to {retention} months",
+          "Crash reports (Crashlytics): 90 days",
+          "On-device settings: until you uninstall the app or clear its data"
+        ],
+        "note": ""
+      },
+      {
+        "id": "rights",
+        "heading": "Your rights",
+        "paragraphs": [
+          "Depending on where you live, you may have the right to:",
+          "To exercise these rights, email {email}. The fastest way to stop all collection: turn off Share usage data in Settings, or uninstall the app."
+        ],
+        "list": [
+          "Access the data we hold about you",
+          "Rectify inaccurate data",
+          "Erase your data",
+          "Restrict or object to processing",
+          "Portability — receive your data in a machine-readable format",
+          "Withdraw consent at any time (see Legal basis and consent)",
+          "Lodge a complaint with your local data protection authority"
+        ],
+        "note": ""
+      },
+      {
+        "id": "children",
+        "heading": "Children",
+        "paragraphs": [
+          "The app is not directed at children under 16 and we do not knowingly collect their data. If you believe your child has provided us with data, contact {email} and we will delete it."
+        ],
+        "list": [],
+        "note": ""
+      },
+      {
+        "id": "security",
+        "heading": "Security",
+        "paragraphs": [
+          "Data is transmitted over encrypted connections (HTTPS/TLS). We apply reasonable technical and organisational measures, but no transmission method is completely secure."
+        ],
+        "list": [],
+        "note": ""
+      },
+      {
+        "id": "changes",
+        "heading": "Changes to this policy",
+        "paragraphs": [
+          "For material changes we will update the date at the top and ask for your consent again in the app. Minor changes (typos, clarifications) will only update the date."
+        ],
+        "list": [],
+        "note": ""
+      }
+    ],
+    "modules": {
+      "ads": {
+        "replace": [
+          {
+            "id": "share",
+            "heading": "Who we share with",
+            "paragraphs": [
+              "We do not sell your data.",
+              "We use Google LLC services to operate the app and to serve ads. For analytics and crash reporting, Google processes data as our data processor. For advertising, Google and its partners may use the data as independent controllers."
+            ],
+            "list": [
+              "Firebase Analytics — usage statistics",
+              "Firebase Crashlytics — crash reporting",
+              "Firebase Remote Config — remote configuration",
+              "Google AdMob — ad serving and measurement"
+            ],
+            "note": ""
+          }
+        ],
+        "append": [
+          {
+            "id": "ads",
+            "heading": "Advertising",
+            "paragraphs": [
+              "The app displays ads provided by Google AdMob. To serve and measure ads, AdMob uses your device’s advertising identifier (Advertising ID on Android, IDFA on iOS) along with impression and click data. This identifier is issued by the operating system, you can reset it, and it is not linked to your name or email.",
+              "If you are in the EEA, the United Kingdom or Switzerland, we show a consent screen (Google User Messaging Platform) before loading personalised ads. If you decline, the app remains fully functional and shows only non-personalised ads."
+            ],
+            "list": [
+              "Android: Settings → Google → Ads → reset or delete your advertising ID",
+              "iOS: Settings → Privacy & Security → Tracking → turn off tracking for the app",
+              "In the app: Settings → Privacy Policy & Terms → change your advertising choice"
+            ],
+            "note": "How Google uses data when you use apps that show its ads is described at policies.google.com/technologies/partner-sites."
+          }
+        ],
+        "dataRows": [
+          [
+            "Advertising identifier",
+            "Advertising ID (Android) or IDFA (iOS), ad impressions and clicks",
+            "Serve ads, measure performance, prevent ad fraud"
+          ]
+        ]
+      },
+      "iap": {
+        "replace": [],
+        "append": [
+          {
+            "id": "purchases",
+            "heading": "In-app purchases",
+            "paragraphs": [
+              "In-app purchases are processed by the App Store (Apple) or Google Play. We never receive or store your card number, payment details or billing address.",
+              "We only receive the store’s purchase confirmation — transaction id, product purchased and purchase time — to unlock the content you paid for and to handle any dispute."
+            ],
+            "list": [],
+            "note": "Refunds are handled by Apple or Google under their own policies. We cannot issue them on your behalf, but we can help confirm a transaction if you contact {email}."
+          }
+        ],
+        "dataRows": [
+          [
+            "Purchase data",
+            "Transaction id, product purchased, purchase time (no payment details)",
+            "Unlock purchased content, support and dispute handling"
+          ]
+        ]
+      }
+    }
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "sections": [
+      {
+        "id": "accept",
+        "heading": "Acceptance",
+        "paragraphs": [
+          "By downloading, installing or using the {app} application (the “App”), you agree to these terms. If you do not agree, please do not use the App.",
+          "The App is provided by {publisher} (“we”, “us”)."
+        ],
+        "list": [],
+        "note": ""
+      },
+      {
+        "id": "licence",
+        "heading": "Licence",
+        "paragraphs": [
+          "We grant you a personal, non-exclusive, non-transferable, revocable licence to install and use the App on devices you own or control, for personal, non-commercial purposes."
+        ],
+        "list": [],
+        "note": ""
+      },
+      {
+        "id": "restrictions",
+        "heading": "Restrictions",
+        "paragraphs": [
+          "You may not:"
+        ],
+        "list": [
+          "Copy, modify, distribute, sell or lease any part of the App",
+          "Reverse engineer, decompile or attempt to extract the source code",
+          "Use the App for unlawful purposes, or to harm or harass others",
+          "Interfere with, disrupt or place unreasonable load on our infrastructure",
+          "Remove any proprietary notices"
+        ],
+        "note": ""
+      },
+      {
+        "id": "ip",
+        "heading": "Intellectual property",
+        "paragraphs": [
+          "The App, including its source code, interface, logos, images and content, is owned by us or our licensors and protected by intellectual property law. These terms transfer no ownership rights to you."
+        ],
+        "list": [],
+        "note": ""
+      },
+      {
+        "id": "privacy",
+        "heading": "Privacy",
+        "paragraphs": [
+          "Our processing of your data is described in the Privacy Policy. By using the App you confirm you have read it."
+        ],
+        "list": [],
+        "note": ""
+      },
+      {
+        "id": "third-party",
+        "heading": "Third-party services",
+        "paragraphs": [
+          "The App uses Google (Firebase) services. Your use of the App is also subject to Google’s applicable terms."
+        ],
+        "list": [],
+        "note": ""
+      },
+      {
+        "id": "updates",
+        "heading": "Updates and changes",
+        "paragraphs": [
+          "We may update, change or discontinue the App or any feature at any time without notice. Some updates may be mandatory to continue using the App."
+        ],
+        "list": [],
+        "note": ""
+      },
+      {
+        "id": "warranty",
+        "heading": "Disclaimer of warranties",
+        "paragraphs": [
+          "The App is provided “as is” and “as available”, without warranties of any kind, express or implied. We do not warrant that the App will be uninterrupted, error-free, or meet your specific requirements."
+        ],
+        "list": [],
+        "note": ""
+      },
+      {
+        "id": "liability",
+        "heading": "Limitation of liability",
+        "paragraphs": [
+          "To the extent permitted by law, we are not liable for any indirect, incidental, special or consequential damages arising from your use of, or inability to use, the App.",
+          "Some jurisdictions do not allow such limitations; in that case they apply to the maximum extent permitted by law."
+        ],
+        "list": [],
+        "note": ""
+      },
+      {
+        "id": "termination",
+        "heading": "Termination",
+        "paragraphs": [
+          "We may terminate your access if you breach these terms. You may terminate at any time by uninstalling the App."
+        ],
+        "list": [],
+        "note": ""
+      },
+      {
+        "id": "law",
+        "heading": "Governing law",
+        "paragraphs": [
+          "These terms are governed by the laws of {jurisdiction}, without regard to conflict of law principles."
+        ],
+        "list": [],
+        "note": ""
+      },
+      {
+        "id": "contact",
+        "heading": "Contact",
+        "paragraphs": [
+          "{publisher} · {email} · {address}"
+        ],
+        "list": [],
+        "note": ""
+      }
+    ],
+    "modules": {
+      "ads": {
+        "replace": [],
+        "append": [
+          {
+            "id": "ads",
+            "heading": "Advertising",
+            "paragraphs": [
+              "The App displays ads provided by Google AdMob and Google’s partners. Advertisers are responsible for their ad content; we do not control and do not endorse the products or services advertised.",
+              "When using the App, you may not:"
+            ],
+            "list": [
+              "Click ads using automated tools, or in order to generate fraudulent revenue",
+              "Block, hide or interfere with ad display by modifying the App",
+              "Encourage others to do any of the above"
+            ],
+            "note": ""
+          }
+        ],
+        "dataRows": []
+      },
+      "iap": {
+        "replace": [
+          {
+            "id": "licence",
+            "heading": "Licence",
+            "paragraphs": [
+              "We grant you a personal, non-exclusive, non-transferable, revocable licence to install and use the App on devices you own or control, for personal purposes.",
+              "Content or features you purchase in the App are likewise licensed, not sold, and are tied to the store account used for the purchase."
+            ],
+            "list": [],
+            "note": ""
+          }
+        ],
+        "append": [
+          {
+            "id": "purchases",
+            "heading": "In-app purchases",
+            "paragraphs": [
+              "The App sells additional content or features. Prices shown in the App include taxes where required and may change; price changes do not apply retroactively to completed purchases.",
+              "All payments are processed by the App Store or Google Play under their terms. Refund requests go directly to the store — we never collect your payment, so we cannot refund it directly."
+            ],
+            "list": [
+              "Virtual items in the App have no cash value and cannot be transferred",
+              "Subscriptions, if offered, renew automatically until you cancel in your store account settings",
+              "Reinstalling the App restores purchased content through the restore-purchases function, using the same store account"
+            ],
+            "note": ""
+          }
+        ],
+        "dataRows": []
+      }
+    }
+  }
+}
